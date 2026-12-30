@@ -1,0 +1,4 @@
+data/*
+!data/.htaccess
+_backup_pages/
+.clinerules/

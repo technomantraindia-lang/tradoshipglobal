@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Markets — Under Development | Tradoship Global</title>
+  <link rel="icon" type="image/png" href="images/home/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(0, 102, 204, 0.35), transparent 45%),
+        radial-gradient(circle at 18% 85%, rgba(245, 158, 11, 0.22), transparent 40%),
+        linear-gradient(145deg, #041127, #0b2856);
+    }
+    .card {
+      width: min(560px, 100%);
+      background: #ffffff;
+      color: #061a3a;
+      border-radius: 22px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+      border-top: 5px solid #f59e0b;
+    }
+    .logo { width: 220px; margin: 0 auto 22px; display: block; }
+    .pill {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      margin-bottom: 12px;
+    }
+    p {
+      color: #475569;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: linear-gradient(135deg, #d98a16, #f59e0b); color: #041127; }
+    .btn-navy { background: #061a3a; color: #ffffff; }
+    .contact {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 16px;
+      font-size: 0.86rem;
+      color: #64748b;
+    }
+    .contact a { color: #0066cc; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="images/home/logo.png" alt="Tradoship Global" class="logo" />
+    <span class="pill">Under Development</span>
+    <h1>Global Markets Page Coming Soon</h1>
+    <p>
+      This page is currently under development. Please visit our main homepage to view our
+      international trade regions and send an enquiry.
+    </p>
+    <div class="actions">
+      <a href="index.html" class="btn btn-gold">Go to Homepage &rarr;</a>
+      <a href="index.html#enquiryForm" class="btn btn-navy">Send Trade Enquiry</a>
+    </div>
+    <div class="contact">
+      <a href="mailto:tradoshipglobal@gmail.com">tradoshipglobal@gmail.com</a> &bull;
+      <a href="tel:+919157981534">+91 91579 81534</a>
+    </div>
+  </main>
+</body>
+</html>
