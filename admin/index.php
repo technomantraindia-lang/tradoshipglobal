@@ -10,6 +10,7 @@ header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
 
 const STATUSES = ['New', 'Contacted', 'Follow-up', 'Quoted', 'Closed'];
+const ADMIN_VERIFY_PHONE = '9157981534';
 
 function e(?string $v): string { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
 function go(string $to = 'index.php'): never { header('Location: ' . $to); exit; }
@@ -62,10 +63,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             save_setting('fails', ($fails + 1) . '|' . time());
             $error = 'Wrong login ID or password.';
         }
+    } elseif ($action === 'reset_by_phone' && $hash) {
+        $verifyDigits = preg_replace('/\D/', '', (string) ($_POST['verify_number'] ?? ''));
+        if (!hash_equals(ADMIN_VERIFY_PHONE, $verifyDigits)) {
+            $error = 'Verification number does not match. Password was not changed.';
+        } elseif (strlen($password) < 8) {
+            $error = 'New password must be at least 8 characters.';
+        } else {
+            save_setting('password', password_hash($password, PASSWORD_DEFAULT));
+            save_setting('fails', '0|0');
+            session_regenerate_id(true);
+            $_SESSION['admin'] = true;
+            $_SESSION['flash'] = 'Admin password updated successfully.';
+            go();
+        }
     } elseif (!empty($_SESSION['admin'])) {
         if ($action === 'logout') { $_SESSION = []; session_destroy(); go(); }
         if ($action === 'password') {
-            if (!password_verify((string) ($_POST['current'] ?? ''), $hash)) $_SESSION['flash'] = 'Current password is wrong. Nothing was changed.';
+            $verifyDigits = preg_replace('/\D/', '', (string) ($_POST['verify_number'] ?? ''));
+            if (!hash_equals(ADMIN_VERIFY_PHONE, $verifyDigits)) $_SESSION['flash'] = 'Verification number does not match. Password was not changed.';
             elseif (strlen($password) < 8) $_SESSION['flash'] = 'Use at least 8 characters. Nothing was changed.';
             else {
                 save_setting('password', password_hash($password, PASSWORD_DEFAULT));
@@ -144,20 +160,37 @@ if ($in) {
 <body>
 <?php if (!$in): ?>
   <main class="gate">
-    <form method="post" class="gate-card">
-      <img src="../images/logo.png" alt="Tradoship Global" class="gate-logo">
-      <h1><?= $hash ? 'Admin Enquiry Desk' : 'Create Admin Password' ?></h1>
-      <p class="gate-sub"><?= $hash ? 'Sign in to manage global trade enquiries' : 'First-time setup for Tradoship Global' ?></p>
-      <?php if ($error): ?><p class="error" role="alert"><?= e($error) ?></p><?php endif ?>
-      <?= csrf() ?>
-      <?php if (!$hash): ?>
-        <p style="font-size:0.88rem; color:var(--muted);">Open <b>data/setup-code.php</b> and enter the one-time setup code below.</p>
-        <label class="field-label">Setup code<input name="code" required autocomplete="off"></label>
+    <div class="gate-card">
+      <form method="post" style="display:grid; gap:16px;">
+        <img src="../images/logo.png" alt="Tradoship Global" class="gate-logo">
+        <h1><?= $hash ? 'Admin Enquiry Desk' : 'Create Admin Password' ?></h1>
+        <p class="gate-sub"><?= $hash ? 'Sign in to manage global trade enquiries' : 'First-time setup for Tradoship Global' ?></p>
+        <?php if ($error): ?><p class="error" role="alert"><?= e($error) ?></p><?php endif ?>
+        <?= csrf() ?>
+        <?php if (!$hash): ?>
+          <p style="font-size:0.88rem; color:var(--muted);">Open <b>data/setup-code.php</b> and enter the one-time setup code below.</p>
+          <label class="field-label">Setup code<input name="code" required autocomplete="off"></label>
+        <?php endif ?>
+        <label class="field-label">Login ID<input name="username" required autocomplete="username" autocapitalize="none" placeholder="admin.com"></label>
+        <label class="field-label">Password<input type="password" name="password" required minlength="<?= $hash ? 1 : 8 ?>" autocomplete="<?= $hash ? 'current-password' : 'new-password' ?>" placeholder="••••••••"></label>
+        <button class="btn btn-gold" name="action" value="<?= $hash ? 'login' : 'setup' ?>"><?= $hash ? 'Sign In to Dashboard' : 'Create Password' ?></button>
+      </form>
+      <?php if ($hash): ?>
+        <details style="border-top:1px solid var(--border); padding-top:14px;">
+          <summary style="cursor:pointer; font-size:0.88rem; font-weight:700; color:var(--ocean-500); text-align:center;">Forgot or Change Password?</summary>
+          <form method="post" style="display:grid; gap:12px; margin-top:14px;">
+            <?= csrf() ?>
+            <label class="field-label">Verification Number
+              <input type="text" name="verify_number" required inputmode="numeric" placeholder="Enter registered phone number" autocomplete="off">
+            </label>
+            <label class="field-label">New Password (min 8 chars)
+              <input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="••••••••">
+            </label>
+            <button class="btn" name="action" value="reset_by_phone">Change Password</button>
+          </form>
+        </details>
       <?php endif ?>
-      <label class="field-label">Login ID<input name="username" required autocomplete="username" autocapitalize="none" placeholder="admin.com"></label>
-      <label class="field-label">Password<input type="password" name="password" required minlength="<?= $hash ? 1 : 8 ?>" autocomplete="<?= $hash ? 'current-password' : 'new-password' ?>" placeholder="••••••••"></label>
-      <button class="btn btn-gold" name="action" value="<?= $hash ? 'login' : 'setup' ?>"><?= $hash ? 'Sign In to Dashboard' : 'Create Password' ?></button>
-    </form>
+    </div>
   </main>
 <?php else: ?>
   <div class="app-shell">
@@ -322,7 +355,7 @@ if ($in) {
           <summary style="cursor:pointer; font-weight:700; color:var(--navy-900);">Account Security &mdash; Change Admin Password</summary>
           <form method="post" class="follow-grid" style="margin-top:14px;">
             <?= csrf() ?>
-            <label class="field-label">Current password<input type="password" name="current" required autocomplete="current-password"></label>
+            <label class="field-label">Verification Number<input type="text" name="verify_number" required inputmode="numeric" placeholder="Enter verification number" autocomplete="off"></label>
             <label class="field-label">New password (min 8 chars)<input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
             <div class="wide"><button class="btn btn-gold" name="action" value="password">Update Password</button></div>
           </form>
