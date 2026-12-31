@@ -3,105 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us — Under Development | Tradoship Global</title>
-  <link rel="icon" type="image/png" href="images/home/favicon.png" />
+  <title>About us | Tradoship Global</title>
+  <meta name="description" content="Tradoship Global is an India-based import-export business bridging Indian manufacturers and suppliers with global buyers." />
+  <meta name="theme-color" content="#04204f" />
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: 'Inter', system-ui, sans-serif;
-      color: #ffffff;
-      background:
-        radial-gradient(circle at 80% 20%, rgba(0, 102, 204, 0.35), transparent 45%),
-        radial-gradient(circle at 18% 85%, rgba(245, 158, 11, 0.22), transparent 40%),
-        linear-gradient(145deg, #041127, #0b2856);
-    }
-    .card {
-      width: min(560px, 100%);
-      background: #ffffff;
-      color: #061a3a;
-      border-radius: 22px;
-      padding: 40px 32px;
-      text-align: center;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
-      border-top: 5px solid #f59e0b;
-    }
-    .logo { width: 220px; margin: 0 auto 22px; display: block; }
-    .pill {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      margin-bottom: 12px;
-    }
-    p {
-      color: #475569;
-      line-height: 1.65;
-      margin-bottom: 24px;
-    }
-    .actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      text-decoration: none;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-gold { background: linear-gradient(135deg, #d98a16, #f59e0b); color: #041127; }
-    .btn-navy { background: #061a3a; color: #ffffff; }
-    .contact {
-      border-top: 1px solid #e2e8f0;
-      padding-top: 16px;
-      font-size: 0.86rem;
-      color: #64748b;
-    }
-    .contact a { color: #0066cc; text-decoration: none; font-weight: 600; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="images/home/favicon.png" />
+  <link rel="apple-touch-icon" href="images/home/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
 </head>
 <body>
-  <main class="card">
-    <img src="images/home/logo.png" alt="Tradoship Global" class="logo" />
-    <span class="pill">Under Development</span>
-    <h1>About Us Page Coming Soon</h1>
-    <p>
-      This page is currently under development. Please visit our main homepage for full
-      information about <strong>TRADOSHIP GLOBAL</strong>, our products, and trade enquiries.
-    </p>
-    <div class="actions">
-      <a href="index.html" class="btn btn-gold">Go to Homepage &rarr;</a>
-      <a href="index.html#enquiryForm" class="btn btn-navy">Send Trade Enquiry</a>
-    </div>
-    <div class="contact">
-      <a href="mailto:tradoshipglobal@gmail.com">tradoshipglobal@gmail.com</a> &bull;
-      <a href="tel:+919157981534">+91 91579 81534</a>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="brand-logo" aria-label="Tradoship Global home">
+      <img src="images/home/logo.png" width="900" height="246" alt="Tradoship Global" />
+    </a>
+    <nav id="navLinks" class="nav-links" aria-label="Main">
+      <a href="about.html" class="current" aria-current="page">About us</a>
+      <a href="products.html">Products</a>
+      <a href="markets.html">Global markets</a>
+      <a href="why-us.html">Why us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="btn btn-gold" data-enquire="General Trade Enquiry">Request a quote</button>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+  </header>
+
+  <main id="main">
+
+    <section class="bridge-hero">
+      <div class="wrap">
+        <h1 class="rise">We bridge Indian suppliers and global buyers</h1>
+        <p class="rise">Tradoship Global is an India-based import-export business focused on supplying quality agricultural commodities, food products and FMCG products to international markets.</p>
+      </div>
+      <svg class="bridge-art" viewBox="0 0 1400 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path class="draw" pathLength="1" d="M0 300Q200 250 400 60Q700 470 1000 60Q1200 250 1400 300"/>
+        <path class="hang" d="M40 289V306M80 274V306M120 257V306M160 238V306M200 215V306M240 190V306M280 161V306M320 130V306M360 97V306M440 111V306M480 155V306M520 191V306M560 220V306M600 242V306M640 257V306M680 264V306M720 264V306M760 257V306M800 242V306M840 220V306M880 191V306M920 155V306M960 111V306M1040 97V306M1080 130V306M1120 161V306M1160 190V306M1200 215V306M1240 238V306M1280 257V306M1320 274V306M1360 289V306M1400 300V306"/>
+        <path fill="#fff" d="M388 46h24v354h-24zM988 46h24v354h-24zM372 40h56v14h-56zM972 40h56v14h-56z"/>
+        <g class="mover" style="animation-delay:-0s"><path fill="#f5b52e" d="M0 262h56v34h-56z"/><path stroke="#02153a" stroke-opacity=".35" stroke-width="4" d="M12 266v26M28 266v26M44 266v26"/><circle cx="12" cy="300" r="7" fill="#fff"/><circle cx="44" cy="300" r="7" fill="#fff"/></g><g class="mover" style="animation-delay:-3.5s"><path fill="#b83f26" d="M0 262h56v34h-56z"/><path stroke="#02153a" stroke-opacity=".35" stroke-width="4" d="M12 266v26M28 266v26M44 266v26"/><circle cx="12" cy="300" r="7" fill="#fff"/><circle cx="44" cy="300" r="7" fill="#fff"/></g><g class="mover" style="animation-delay:-7s"><path fill="#2f8ae8" d="M0 262h56v34h-56z"/><path stroke="#02153a" stroke-opacity=".35" stroke-width="4" d="M12 266v26M28 266v26M44 266v26"/><circle cx="12" cy="300" r="7" fill="#fff"/><circle cx="44" cy="300" r="7" fill="#fff"/></g><g class="mover" style="animation-delay:-10.5s"><path fill="#f5b52e" d="M0 262h56v34h-56z"/><path stroke="#02153a" stroke-opacity=".35" stroke-width="4" d="M12 266v26M28 266v26M44 266v26"/><circle cx="12" cy="300" r="7" fill="#fff"/><circle cx="44" cy="300" r="7" fill="#fff"/></g>
+        <path fill="#f5b52e" d="M0 306h1400v12H0z"/>
+      </svg>
+      <ol class="bridge-ends wrap"><li><strong>Indian manufacturers and suppliers</strong></li><li><strong>Tradoship Global</strong></li><li><strong>Global buyers</strong></li></ol>
+    </section>
+
+    <section class="band offer">
+      <div class="wrap">
+        <div class="head reveal"><h2>What we bring between them</h2><p>We aim to bridge the gap between Indian manufacturers, suppliers and global buyers with three things.</p></div>
+        <div class="trio">
+          <article class="reveal" style="--d:0s"><figure><img src="images/products/agro.webp" alt="Sacks of agricultural commodities" loading="lazy" /></figure><div><h3>Dependable sourcing</h3><p>Identifying suitable Indian products and sourcing partners.</p><ul><li>Indian manufacturers and suppliers</li><li>Product options to suit your need</li><li>Your specifications considered</li></ul><a class="text-link" href="contact.html">Talk to us <i class="arrow"></i></a></div></article>
+          <article class="reveal" style="--d:0.12s"><figure><img src="images/products/masala.webp" alt="Indian spice blend" loading="lazy" /></figure><div><h3>Competitive business solutions</h3><p>Relevant product details and commercial quotations for each enquiry.</p><ul><li>Transparent quotations</li><li>Packaging preferences discussed</li><li>Quantity and destination market</li></ul><a class="text-link" href="contact.html">Talk to us <i class="arrow"></i></a></div></article>
+          <article class="reveal" style="--d:0.24s"><figure><img src="images/products/rice.webp" alt="Rice grains" loading="lazy" /></figure><div><h3>Professional trade services</h3><p>Clear communication and coordination around buyer requirements.</p><ul><li>Professional communication</li><li>Order and shipment-related details</li><li>Follow-through on your enquiry</li></ul><a class="text-link" href="contact.html">Talk to us <i class="arrow"></i></a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack band">
+      <div class="wrap">
+        <article class="sheet s0" style="--i:0"><div><h2>Our business identity</h2><p>India-based sourcing and trade support focused on connecting suitable Indian products and suppliers with international buyers.</p></div><img src="images/home/commodities.webp" alt="Crates of Indian spices and sacks of grains in a warehouse" loading="lazy" /></article>
+        <article class="sheet s1" style="--i:1"><div><h2>Our mission</h2><p>To deliver quality Indian products to international markets while building strong, transparent and mutually beneficial business relationships.</p></div><img src="images/home/port.webp" alt="Container ship leaving an Indian port" loading="lazy" /></article>
+        <article class="sheet s2" style="--i:2"><div><h2>Our vision</h2><p>To establish Tradoship Global as a trusted name in international trade by connecting reliable Indian suppliers with buyers across the globe.</p></div><img src="images/stock/spices.jpg" alt="Bowls of Indian spices" loading="lazy" /></article>
+      </div>
+    </section>
+
+    <section class="band values">
+      <div class="wrap">
+        <h2 class="reveal">What we commit to</h2>
+        <div class="panels reveal">
+          <article tabindex="0"><img src="images/stock/pulses-grains.jpg" alt="" loading="lazy" /><div><h3>Quality</h3><p>Quality-focused product sourcing across every category we handle.</p></div></article>
+          <article tabindex="0"><img src="images/home/port.webp" alt="" loading="lazy" /><div><h3>Transparency</h3><p>Open quotations and clear commercial discussions.</p></div></article>
+          <article tabindex="0"><img src="images/stock/spices.jpg" alt="" loading="lazy" /><div><h3>Customer satisfaction</h3><p>A customer-oriented approach, shaped by what each buyer needs.</p></div></article>
+          <article tabindex="0"><img src="images/home/commodities.webp" alt="" loading="lazy" /><div><h3>Long-term partnerships</h3><p>Relationships that are mutually beneficial for buyers and suppliers.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band partners">
+      <div class="wrap">
+        <h2 class="reveal">Who we partner with</h2>
+        <ul>
+          <li class="reveal"><a href="contact.html">Importers<i class="arrow"></i></a></li>
+          <li class="reveal"><a href="contact.html">Wholesalers<i class="arrow"></i></a></li>
+          <li class="reveal"><a href="contact.html">Distributors<i class="arrow"></i></a></li>
+          <li class="reveal"><a href="contact.html">Retailers<i class="arrow"></i></a></li>
+          <li class="reveal"><a href="contact.html">Supermarket chains<i class="arrow"></i></a></li>
+          <li class="reveal"><a href="contact.html">Bulk purchasers<i class="arrow"></i></a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="cta band"><div class="wrap reveal"><h2>Let's build business together</h2><p>Tell us what you are looking for and where it needs to go.</p><a class="btn btn-gold" href="contact.html">Contact us</a></div></section>
   </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a href="index.html"><img src="images/home/logo.png" width="900" height="246" loading="lazy" alt="Tradoship Global, back to top" /></a>
+        <p>Connecting Markets. Delivering Quality.</p>
+      </div>
+      <nav aria-label="Company"><h3>Company</h3><a href="about.html">About us</a><a href="markets.html">Global markets</a><a href="why-us.html">Why us</a><a href="contact.html">Contact</a></nav>
+      <nav aria-label="Products"><h3>Products</h3><a href="products.html#spices">Spices</a><a href="products.html#onion">Onion and garlic</a><a href="products.html#agro">Agro commodities</a><a href="products.html#pulses">Pulses and grains</a><a href="products.html#fmcg">FMCG products</a></nav>
+      <div><h3>Contact</h3><a href="mailto:tradoshipglobal@gmail.com">tradoshipglobal@gmail.com</a><a href="tel:+919157981534">+91 91579 81534</a><p>Office No. 309, 3rd Floor, Antalia Business Hub, Nana Chiloda</p></div>
+    </div>
+    <p class="wrap legal">&copy; 2026 Tradoship Global. International import and export trade, India.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="pages.js"></script>
 </body>
 </html>

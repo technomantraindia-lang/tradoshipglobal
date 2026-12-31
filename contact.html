@@ -3,105 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us — Under Development | Tradoship Global</title>
-  <link rel="icon" type="image/png" href="images/home/favicon.png" />
+  <title>Contact | Tradoship Global</title>
+  <meta name="description" content="Contact Tradoship Global by email, phone or enquiry form about spices, fresh produce, pulses, grains, FMCG and food commodities." />
+  <meta name="theme-color" content="#04204f" />
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: 'Inter', system-ui, sans-serif;
-      color: #ffffff;
-      background:
-        radial-gradient(circle at 80% 20%, rgba(0, 102, 204, 0.35), transparent 45%),
-        radial-gradient(circle at 18% 85%, rgba(245, 158, 11, 0.22), transparent 40%),
-        linear-gradient(145deg, #041127, #0b2856);
-    }
-    .card {
-      width: min(560px, 100%);
-      background: #ffffff;
-      color: #061a3a;
-      border-radius: 22px;
-      padding: 40px 32px;
-      text-align: center;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
-      border-top: 5px solid #f59e0b;
-    }
-    .logo { width: 220px; margin: 0 auto 22px; display: block; }
-    .pill {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      margin-bottom: 12px;
-    }
-    p {
-      color: #475569;
-      line-height: 1.65;
-      margin-bottom: 24px;
-    }
-    .actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      text-decoration: none;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-gold { background: linear-gradient(135deg, #d98a16, #f59e0b); color: #041127; }
-    .btn-navy { background: #061a3a; color: #ffffff; }
-    .contact {
-      border-top: 1px solid #e2e8f0;
-      padding-top: 16px;
-      font-size: 0.86rem;
-      color: #64748b;
-    }
-    .contact a { color: #0066cc; text-decoration: none; font-weight: 600; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="images/home/favicon.png" />
+  <link rel="apple-touch-icon" href="images/home/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
 </head>
 <body>
-  <main class="card">
-    <img src="images/home/logo.png" alt="Tradoship Global" class="logo" />
-    <span class="pill">Under Development</span>
-    <h1>Contact Page Coming Soon</h1>
-    <p>
-      This dedicated page is currently under development. You can submit your trade enquiry
-      directly from our main homepage or contact us using the details below.
-    </p>
-    <div class="actions">
-      <a href="index.html" class="btn btn-gold">Go to Homepage &rarr;</a>
-      <a href="index.html#enquiryForm" class="btn btn-navy">Send Trade Enquiry</a>
-    </div>
-    <div class="contact">
-      <a href="mailto:tradoshipglobal@gmail.com">tradoshipglobal@gmail.com</a> &bull;
-      <a href="tel:+919157981534">+91 91579 81534</a>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="brand-logo" aria-label="Tradoship Global home">
+      <img src="images/home/logo.png" width="900" height="246" alt="Tradoship Global" />
+    </a>
+    <nav id="navLinks" class="nav-links" aria-label="Main">
+      <a href="about.html">About us</a>
+      <a href="products.html">Products</a>
+      <a href="markets.html">Global markets</a>
+      <a href="why-us.html">Why us</a>
+      <a href="contact.html" class="current" aria-current="page">Contact</a>
+    </nav>
+    <button class="btn btn-gold" data-enquire="General Trade Enquiry">Request a quote</button>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+  </header>
+
+  <main id="main">
+
+    <section class="post">
+      <div class="wrap">
+        <h1 class="rise">Let's build business together</h1>
+        <p class="rise">Whether you are an importer, wholesaler, distributor, supermarket chain or bulk purchaser, we look forward to connecting with your organization.</p>
+        <ul class="ways">
+          <li class="reveal"><a href="mailto:tradoshipglobal@gmail.com"><small>Write to us</small><strong>tradoshipglobal@gmail.com</strong><em>Send an email<i class="arrow"></i></em></a><button class="copy" data-copy="tradoshipglobal@gmail.com">Copy</button></li>
+          <li class="reveal"><a href="tel:+919157981534"><small>Call us</small><strong>+91 91579 81534</strong><em>Call now<i class="arrow"></i></em></a><button class="copy" data-copy="+919157981534">Copy</button></li>
+          <li class="reveal"><a href="https://www.google.com/maps/search/?api=1&amp;query=Antalia%20Business%20Hub%2C%20Nana%20Chiloda" target="_blank" rel="noopener"><small>Visit us</small><strong>Office No. 309, 3rd Floor, Antalia Business Hub, Nana Chiloda</strong><em>Open in Maps<i class="arrow"></i></em></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band desk">
+      <div class="wrap desk-grid">
+        <div class="envelope">
+          <svg class="fly" id="fly" viewBox="-30 -28 60 56" aria-hidden="true"><path fill="#0b5cc4" d="M26 0C26-3 21-4 16-4H7L-6-22h-6l6 18h-11l-6-7h-5l4 11-4 11h5l6-7h11l-6 18h6L7 4h9c5 0 10-1 10-4z"/></svg>
+        <form id="enquiryForm" class="airmail-form">
+          <div class="stamp" aria-hidden="true"><svg viewBox="0 0 84 46"><path fill="#f5b52e" d="M24 13h11v11H24zM48 13h11v11H48z"/><path fill="#2f7fe0" d="M36 13h11v11H36zM24 2h11v10H24z"/><path fill="#e2603a" d="M36 2h11v10H36z"/><path fill="#fff" d="M8 8h12v16H8zM2 25h80L70 42H10z"/><path fill="#c9422b" d="M7 36h67l-4 6H10z"/></svg>India</div>
+          <h2>Send a trade enquiry</h2>
+          <div class="fields">
+            <label for="buyerName">Name or company<input id="buyerName" name="name" type="text" autocomplete="organization" required /></label>
+            <label for="buyerEmail">Business email<input id="buyerEmail" name="email" type="email" autocomplete="email" required /></label>
+            <label class="full" for="buyerPhone">Phone or WhatsApp number (with country code)<input id="buyerPhone" name="phone" type="tel" autocomplete="tel" placeholder="+971 50 123 4567" required minlength="8" maxlength="30" /></label>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label for="buyerCategory">Product category
+              <select id="buyerCategory" name="category">
+                <option>General Trade Enquiry</option>
+                <option>Spices &amp; Seasonings</option>
+                <option>Fresh Agricultural Products</option>
+                <option>Pulses &amp; Grains</option>
+                <option>FMCG Products</option>
+                <option>Agricultural &amp; Food Commodities</option>
+                <option>Buyer-Led Custom Sourcing</option>
+              </select>
+            </label>
+            <label for="buyerMarket">Destination market
+              <select id="buyerMarket" name="market">
+                <option>Middle East</option><option>Asia</option><option>Africa</option><option>Europe</option><option>North America</option><option>Other Global Region</option>
+              </select>
+            </label>
+            <label class="full" for="buyerDetails">Your requirements
+              <textarea id="buyerDetails" name="details" rows="4" placeholder="Product and variety, quantity, specifications, packaging preference" required></textarea>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-gold">Send enquiry</button>
+          <p class="form-note" id="formNote" role="status">Our team will contact you by phone, WhatsApp or email.</p>
+        </form>
+        </div>
+        <aside class="slip" aria-label="Preview of your enquiry">
+          <h2>Your enquiry at a glance</h2>
+          <p class="route-tag"><span>India</span><i></i><span data-live="market">Middle East</span></p>
+          <dl>
+            <div><dt>From</dt><dd data-live="name">Your name or company</dd></div>
+            <div><dt>Reply to</dt><dd data-live="email">Your email</dd></div>
+            <div><dt>Product</dt><dd data-live="category">General Trade Enquiry</dd></div>
+            <div><dt>Requirements</dt><dd data-live="details">Product, quantity and packaging</dd></div>
+          </dl>
+          <div class="bars" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a href="index.html"><img src="images/home/logo.png" width="900" height="246" loading="lazy" alt="Tradoship Global, back to top" /></a>
+        <p>Connecting Markets. Delivering Quality.</p>
+      </div>
+      <nav aria-label="Company"><h3>Company</h3><a href="about.html">About us</a><a href="markets.html">Global markets</a><a href="why-us.html">Why us</a><a href="contact.html">Contact</a></nav>
+      <nav aria-label="Products"><h3>Products</h3><a href="products.html#spices">Spices</a><a href="products.html#onion">Onion and garlic</a><a href="products.html#agro">Agro commodities</a><a href="products.html#pulses">Pulses and grains</a><a href="products.html#fmcg">FMCG products</a></nav>
+      <div><h3>Contact</h3><a href="mailto:tradoshipglobal@gmail.com">tradoshipglobal@gmail.com</a><a href="tel:+919157981534">+91 91579 81534</a><p>Office No. 309, 3rd Floor, Antalia Business Hub, Nana Chiloda</p></div>
+    </div>
+    <p class="wrap legal">&copy; 2026 Tradoship Global. International import and export trade, India.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="pages.js"></script>
 </body>
 </html>

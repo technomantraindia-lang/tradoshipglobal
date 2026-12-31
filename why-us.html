@@ -3,105 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why Us — Under Development | Tradoship Global</title>
-  <link rel="icon" type="image/png" href="images/home/favicon.png" />
+  <title>Why us | Tradoship Global</title>
+  <meta name="description" content="Seven reasons to choose Tradoship Global: quality sourcing, transparent quotations, a wide product range and reliable coordination." />
+  <meta name="theme-color" content="#04204f" />
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: 'Inter', system-ui, sans-serif;
-      color: #ffffff;
-      background:
-        radial-gradient(circle at 80% 20%, rgba(0, 102, 204, 0.35), transparent 45%),
-        radial-gradient(circle at 18% 85%, rgba(245, 158, 11, 0.22), transparent 40%),
-        linear-gradient(145deg, #041127, #0b2856);
-    }
-    .card {
-      width: min(560px, 100%);
-      background: #ffffff;
-      color: #061a3a;
-      border-radius: 22px;
-      padding: 40px 32px;
-      text-align: center;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
-      border-top: 5px solid #f59e0b;
-    }
-    .logo { width: 220px; margin: 0 auto 22px; display: block; }
-    .pill {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      margin-bottom: 12px;
-    }
-    p {
-      color: #475569;
-      line-height: 1.65;
-      margin-bottom: 24px;
-    }
-    .actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      text-decoration: none;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-gold { background: linear-gradient(135deg, #d98a16, #f59e0b); color: #041127; }
-    .btn-navy { background: #061a3a; color: #ffffff; }
-    .contact {
-      border-top: 1px solid #e2e8f0;
-      padding-top: 16px;
-      font-size: 0.86rem;
-      color: #64748b;
-    }
-    .contact a { color: #0066cc; text-decoration: none; font-weight: 600; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="images/home/favicon.png" />
+  <link rel="apple-touch-icon" href="images/home/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
 </head>
 <body>
-  <main class="card">
-    <img src="images/home/logo.png" alt="Tradoship Global" class="logo" />
-    <span class="pill">Under Development</span>
-    <h1>Why Tradoship Global — Coming Soon</h1>
-    <p>
-      This page is currently under development. Please visit our main homepage to learn about
-      our 5-step export process and trade commitments.
-    </p>
-    <div class="actions">
-      <a href="index.html" class="btn btn-gold">Go to Homepage &rarr;</a>
-      <a href="index.html#enquiryForm" class="btn btn-navy">Send Trade Enquiry</a>
-    </div>
-    <div class="contact">
-      <a href="mailto:tradoshipglobal@gmail.com">tradoshipglobal@gmail.com</a> &bull;
-      <a href="tel:+919157981534">+91 91579 81534</a>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="brand-logo" aria-label="Tradoship Global home">
+      <img src="images/home/logo.png" width="900" height="246" alt="Tradoship Global" />
+    </a>
+    <nav id="navLinks" class="nav-links" aria-label="Main">
+      <a href="about.html">About us</a>
+      <a href="products.html">Products</a>
+      <a href="markets.html">Global markets</a>
+      <a href="why-us.html" class="current" aria-current="page">Why us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="btn btn-gold" data-enquire="General Trade Enquiry">Request a quote</button>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+  </header>
+
+  <main id="main">
+
+    <section class="seal-hero">
+      <div class="wrap">
+        <h1 class="rise">Seven reasons to trade with us</h1>
+        <div class="seal" id="seal">
+          <svg class="ring-text" viewBox="0 0 600 600" aria-hidden="true"><defs><path id="circ" d="M300 300m-282 0a282 282 0 1 1 564 0a282 282 0 1 1-564 0"/></defs><text><textPath href="#circ" textLength="1760">QUALITY  •  TRANSPARENCY  •  PARTNERSHIP  •  RELIABILITY  •  QUALITY  •  TRANSPARENCY  •</textPath></text></svg>
+          <div class="core" aria-live="polite"><b id="sealNum">1</b><h2 id="sealTitle">Quality-focused product sourcing</h2><p id="sealText">Sourcing starts with the product and the specification you need.</p></div>
+          <ol>
+            <li style="--a:0.00deg"><button data-title="Quality-focused product sourcing" data-text="Sourcing starts with the product and the specification you need." aria-label="1. Quality-focused product sourcing" class="on"><b>1</b><span>Quality-focused product sourcing</span></button></li>
+            <li style="--a:51.43deg"><button data-title="Competitive and transparent quotations" data-text="Relevant product details and commercial quotations, shared openly." aria-label="2. Competitive and transparent quotations"><b>2</b><span>Competitive and transparent quotations</span></button></li>
+            <li style="--a:102.86deg"><button data-title="Wide range of product categories" data-text="Spices, fresh produce, pulses and grains, FMCG and food commodities." aria-label="3. Wide range of product categories"><b>3</b><span>Wide range of product categories</span></button></li>
+            <li style="--a:154.29deg"><button data-title="Professional customer communication" data-text="Clear, professional communication about your requirements." aria-label="4. Professional customer communication"><b>4</b><span>Professional customer communication</span></button></li>
+            <li style="--a:205.71deg"><button data-title="Customer-oriented business approach" data-text="Discussions guided by buyer needs and enquiry details." aria-label="5. Customer-oriented business approach"><b>5</b><span>Customer-oriented business approach</span></button></li>
+            <li style="--a:257.14deg"><button data-title="Commitment to long-term partnerships" data-text="We aim for dependable relationships, not one-off deals." aria-label="6. Commitment to long-term partnerships"><b>6</b><span>Commitment to long-term partnerships</span></button></li>
+            <li style="--a:308.57deg"><button data-title="Reliable coordination throughout the trading process" data-text="Order requirements and shipment-related details are coordinated with you." aria-label="7. Reliable coordination throughout the trading process"><b>7</b><span>Reliable coordination throughout the trading process</span></button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="band pledge">
+      <div class="wrap pledge-grid">
+        <div>
+          <h2 class="reveal">Our commitment</h2>
+          <p class="say reveal">We aim to build <mark>dependable</mark>, <mark>transparent</mark> and <mark>mutually beneficial</mark> relationships with buyers and suppliers.</p>
+          <ul class="vows">
+            <li class="on reveal" data-ring="1" tabindex="0"><h3>Dependable</h3><p>Reliable coordination from your first enquiry onwards.</p></li>
+            <li class="reveal" data-ring="2" tabindex="0"><h3>Transparent</h3><p>Clear quotations and open commercial discussions.</p></li>
+            <li class="reveal" data-ring="3" tabindex="0"><h3>Mutually beneficial</h3><p>Partnerships that work for buyers and suppliers alike.</p></li>
+          </ul>
+        </div>
+        <svg class="rings reveal" data-on="1" viewBox="0 0 500 480" role="img" aria-label="Three linked rings: dependable, transparent and mutually beneficial">
+          <g class="ring r1"><circle cx="250" cy="170" r="150"/><text x="250" y="90">Dependable</text></g>
+          <g class="ring r2"><circle cx="170" cy="305" r="150"/><text x="120" y="345">Transparent</text></g>
+          <g class="ring r3"><circle cx="330" cy="305" r="150"/><text x="380" y="345">Beneficial</text></g>
+          <circle class="heart" cx="250" cy="260" r="44"/><text class="heart-text" x="250" y="267">You</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="band range">
+      <div class="wrap">
+        <h2 class="reveal">One partner, a wide range</h2>
+        <div class="panels tall reveal">
+          <article tabindex="0"><img src="images/stock/spices.jpg" alt="" loading="lazy" /><div><h3>Spices</h3><p>Turmeric, red chilli, cumin seeds, coriander</p></div></article>
+          <article tabindex="0"><img src="images/stock/fresh-produce.jpg" alt="" loading="lazy" /><div><h3>Fresh produce</h3><p>Fresh onions, fresh garlic</p></div></article>
+          <article tabindex="0"><img src="images/stock/pulses-grains.jpg" alt="" loading="lazy" /><div><h3>Pulses and grains</h3><p>Chickpeas, soya bean, rice, peanuts</p></div></article>
+          <article tabindex="0"><img src="images/products/consumer.webp" alt="" loading="lazy" /><div><h3>FMCG</h3><p>Packaged food and consumer goods</p></div></article>
+          <article tabindex="0"><img src="images/home/commodities.webp" alt="" loading="lazy" /><div><h3>Commodities</h3><p>Bulk food and agro-based products</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="cta band"><div class="wrap reveal"><h2>See what we can source for you</h2><p>Share the product, quantity and destination market.</p><a class="btn btn-gold" href="contact.html">Request a quote</a></div></section>
   </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a href="index.html"><img src="images/home/logo.png" width="900" height="246" loading="lazy" alt="Tradoship Global, back to top" /></a>
+        <p>Connecting Markets. Delivering Quality.</p>
+      </div>
+      <nav aria-label="Company"><h3>Company</h3><a href="about.html">About us</a><a href="markets.html">Global markets</a><a href="why-us.html">Why us</a><a href="contact.html">Contact</a></nav>
+      <nav aria-label="Products"><h3>Products</h3><a href="products.html#spices">Spices</a><a href="products.html#onion">Onion and garlic</a><a href="products.html#agro">Agro commodities</a><a href="products.html#pulses">Pulses and grains</a><a href="products.html#fmcg">FMCG products</a></nav>
+      <div><h3>Contact</h3><a href="mailto:tradoshipglobal@gmail.com">tradoshipglobal@gmail.com</a><a href="tel:+919157981534">+91 91579 81534</a><p>Office No. 309, 3rd Floor, Antalia Business Hub, Nana Chiloda</p></div>
+    </div>
+    <p class="wrap legal">&copy; 2026 Tradoship Global. International import and export trade, India.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="pages.js"></script>
 </body>
 </html>

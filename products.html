@@ -3,105 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Products — Under Development | Tradoship Global</title>
-  <link rel="icon" type="image/png" href="images/home/favicon.png" />
+  <title>Products | Tradoship Global</title>
+  <meta name="description" content="Spices, red and white onion, onion and garlic powder, agro commodities, pulses, grains and FMCG products from India." />
+  <meta name="theme-color" content="#04204f" />
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: 'Inter', system-ui, sans-serif;
-      color: #ffffff;
-      background:
-        radial-gradient(circle at 80% 20%, rgba(0, 102, 204, 0.35), transparent 45%),
-        radial-gradient(circle at 18% 85%, rgba(245, 158, 11, 0.22), transparent 40%),
-        linear-gradient(145deg, #041127, #0b2856);
-    }
-    .card {
-      width: min(560px, 100%);
-      background: #ffffff;
-      color: #061a3a;
-      border-radius: 22px;
-      padding: 40px 32px;
-      text-align: center;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
-      border-top: 5px solid #f59e0b;
-    }
-    .logo { width: 220px; margin: 0 auto 22px; display: block; }
-    .pill {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      margin-bottom: 12px;
-    }
-    p {
-      color: #475569;
-      line-height: 1.65;
-      margin-bottom: 24px;
-    }
-    .actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      text-decoration: none;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-gold { background: linear-gradient(135deg, #d98a16, #f59e0b); color: #041127; }
-    .btn-navy { background: #061a3a; color: #ffffff; }
-    .contact {
-      border-top: 1px solid #e2e8f0;
-      padding-top: 16px;
-      font-size: 0.86rem;
-      color: #64748b;
-    }
-    .contact a { color: #0066cc; text-decoration: none; font-weight: 600; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="images/home/favicon.png" />
+  <link rel="apple-touch-icon" href="images/home/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
 </head>
 <body>
-  <main class="card">
-    <img src="images/home/logo.png" alt="Tradoship Global" class="logo" />
-    <span class="pill">Under Development</span>
-    <h1>Products Catalogue Coming Soon</h1>
-    <p>
-      This page is currently under development. Please visit our main homepage to explore our
-      Spices, Fresh Produce, Pulses &amp; Grains, and FMCG product portfolio.
-    </p>
-    <div class="actions">
-      <a href="index.html" class="btn btn-gold">Go to Homepage &rarr;</a>
-      <a href="index.html#enquiryForm" class="btn btn-navy">Send Trade Enquiry</a>
-    </div>
-    <div class="contact">
-      <a href="mailto:tradoshipglobal@gmail.com">tradoshipglobal@gmail.com</a> &bull;
-      <a href="tel:+919157981534">+91 91579 81534</a>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="brand-logo" aria-label="Tradoship Global home">
+      <img src="images/home/logo.png" width="900" height="246" alt="Tradoship Global" />
+    </a>
+    <nav id="navLinks" class="nav-links" aria-label="Main">
+      <a href="about.html">About us</a>
+      <a href="products.html" class="current" aria-current="page">Products</a>
+      <a href="markets.html">Global markets</a>
+      <a href="why-us.html">Why us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="btn btn-gold" data-enquire="General Trade Enquiry">Request a quote</button>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+  </header>
+
+  <main id="main">
+    <section class="shop-hero">
+      <div class="wrap shop-grid">
+        <div>
+          <h1 class="rise">Indian products for global buyers</h1>
+          <p class="rise">Spices, onion and garlic, powders, agro commodities, pulses, grains and FMCG products. Specifications and commercial terms are discussed against each enquiry.</p>
+          <a class="btn btn-gold rise" href="contact.html">Request a quote</a>
+        </div>
+        <div class="mosaic" aria-hidden="true"><img class="rise" style="animation-delay:0s" src="images/products/turmeric.webp" alt="" /><img class="rise" style="animation-delay:0.12s" src="images/products/redonion.webp" alt="" /><img class="rise" style="animation-delay:0.24s" src="images/products/chilli.webp" alt="" /><img class="rise" style="animation-delay:0.36s" src="images/products/chickpea.webp" alt="" /><img class="rise" style="animation-delay:0.48s" src="images/products/garlic.webp" alt="" /></div>
+      </div>
+    </section>
+
+    <nav class="rail" aria-label="Product categories"><a href="#spices">Spices</a><a href="#onion">Onion</a><a href="#garlic">Garlic</a><a href="#agro">Agro commodities</a><a href="#pulses">Pulses and grains</a><a href="#fmcg">FMCG</a></nav>
+
+    <section class="band catalogue" id="spices">
+      <div class="wrap">
+        <div class="head reveal"><h2>Spices</h2><p>Sourced against your variety, grade and packaging preference.</p></div>
+        <div class="pgrid">
+          <article class="pcard reveal"><figure><img src="images/products/turmeric.webp" alt="Turmeric" width="1000" height="1000" loading="lazy" /></figure><div><small>Spices</small><h3>Turmeric</h3><p>Indian turmeric for food and trade buyers.</p><a href="contact.html?category=Spices%20%26%20Seasonings&amp;product=Turmeric" aria-label="Request a quote for Turmeric">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard reveal"><figure><img src="images/products/chilli.webp" alt="Red chilli powder" width="1000" height="1000" loading="lazy" /></figure><div><small>Spices</small><h3>Red chilli powder</h3><p>Ground red chilli for seasoning and blends.</p><a href="contact.html?category=Spices%20%26%20Seasonings&amp;product=Red%20chilli%20powder" aria-label="Request a quote for Red chilli powder">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard reveal"><figure><img src="images/products/coriander.webp" alt="Coriander powder" width="1000" height="1000" loading="lazy" /></figure><div><small>Spices</small><h3>Coriander powder</h3><p>Ground coriander for everyday cooking.</p><a href="contact.html?category=Spices%20%26%20Seasonings&amp;product=Coriander%20powder" aria-label="Request a quote for Coriander powder">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard reveal"><figure><img src="images/products/masala.webp" alt="Garam masala" width="1000" height="1000" loading="lazy" /></figure><div><small>Spices</small><h3>Garam masala</h3><p>A blended spice mix used across Indian food.</p><a href="contact.html?category=Spices%20%26%20Seasonings&amp;product=Garam%20masala" aria-label="Request a quote for Garam masala">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard reveal"><figure><img src="images/products/cumin.webp" alt="Cumin seeds" width="1000" height="1000" loading="lazy" /></figure><div><small>Spices</small><h3>Cumin seeds</h3><p>Whole cumin seeds.</p><a href="contact.html?category=Spices%20%26%20Seasonings&amp;product=Cumin%20seeds" aria-label="Request a quote for Cumin seeds">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard ask reveal"><div><h3>Need another spice?</h3><p>Tell us the variety, quantity and destination market.</p><a href="contact.html?category=Spices%20%26%20Seasonings&amp;product=Other%20Indian%20spices">Ask us <i class="arrow"></i></a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band catalogue tint" id="onion">
+      <div class="wrap">
+        <div class="head reveal"><h2>Red and white onion</h2><p>Fresh onions, plus raw onion powder in both colours.</p></div>
+        <div class="pgrid">
+          <article class="pcard reveal"><figure><img src="images/products/redonion.webp" alt="Red onion" width="1000" height="1000" loading="lazy" /></figure><div><small>Fresh produce</small><h3>Red onion</h3><p>Fresh red onions for wholesale and retail.</p><a href="contact.html?category=Fresh%20Agricultural%20Products&amp;product=Red%20onion" aria-label="Request a quote for Red onion">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard reveal"><figure><img src="images/products/whiteonion.webp" alt="White onion" width="1000" height="1000" loading="lazy" /></figure><div><small>Fresh produce</small><h3>White onion</h3><p>Fresh white onions for wholesale and retail.</p><a href="contact.html?category=Fresh%20Agricultural%20Products&amp;product=White%20onion" aria-label="Request a quote for White onion">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard reveal"><figure><img src="images/products/redpowder.webp" alt="Raw red onion powder" width="1000" height="1000" loading="lazy" /></figure><div><small>Onion powder</small><h3>Raw red onion powder</h3><p>Powder made from red onion.</p><a href="contact.html?category=Fresh%20Agricultural%20Products&amp;product=Raw%20red%20onion%20powder" aria-label="Request a quote for Raw red onion powder">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard reveal"><figure><img src="images/products/onionpowder.webp" alt="Raw white onion powder" width="1000" height="1000" loading="lazy" /></figure><div><small>Onion powder</small><h3>Raw white onion powder</h3><p>Powder made from white onion.</p><a href="contact.html?category=Fresh%20Agricultural%20Products&amp;product=Raw%20white%20onion%20powder" aria-label="Request a quote for Raw white onion powder">Request a quote <i class="arrow"></i></a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band catalogue" id="garlic">
+      <div class="wrap">
+        <div class="head reveal"><h2>Garlic and garlic powder</h2><p>Whole bulbs for fresh trade, powder for food processing and retail.</p></div>
+        <div class="pgrid">
+          <article class="pcard reveal"><figure><img src="images/products/garlic.webp" alt="Garlic" width="1000" height="1000" loading="lazy" /></figure><div><small>Fresh produce</small><h3>Garlic</h3><p>Fresh garlic bulbs.</p><a href="contact.html?category=Fresh%20Agricultural%20Products&amp;product=Garlic" aria-label="Request a quote for Garlic">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard reveal"><figure><img src="images/products/garlicpowder.webp" alt="Garlic powder" width="1000" height="1000" loading="lazy" /></figure><div><small>Garlic powder</small><h3>Garlic powder</h3><p>Ground garlic for food and retail buyers.</p><a href="contact.html?category=Fresh%20Agricultural%20Products&amp;product=Garlic%20powder" aria-label="Request a quote for Garlic powder">Request a quote <i class="arrow"></i></a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="agro" id="agro">
+      <img src="images/products/agro.webp" alt="Sacks of agricultural commodities" loading="lazy" />
+      <div class="wrap reveal"><h2>Agro commodities</h2><p>Bulk food commodities and agro-based products for wholesalers, distributors and bulk purchasers.</p><a class="btn btn-gold" href="contact.html?category=Agricultural%20%26%20Food%20Commodities&amp;product=Agro%20commodities">Enquire about commodities</a></div>
+    </section>
+
+    <section class="band catalogue tint" id="pulses">
+      <div class="wrap">
+        <div class="head reveal"><h2>Pulses and grains</h2><p>For food, wholesale and commodity trade enquiries.</p></div>
+        <div class="pgrid">
+          <article class="pcard reveal"><figure><img src="images/products/chickpea.webp" alt="Chickpeas" width="1000" height="1000" loading="lazy" /></figure><div><small>Pulses</small><h3>Chickpeas</h3><p>Whole chickpeas.</p><a href="contact.html?category=Pulses%20%26%20Grains&amp;product=Chickpeas" aria-label="Request a quote for Chickpeas">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard reveal"><figure><img src="images/products/soya.webp" alt="Soya bean" width="1000" height="1000" loading="lazy" /></figure><div><small>Oilseeds</small><h3>Soya bean</h3><p>Whole soya beans.</p><a href="contact.html?category=Pulses%20%26%20Grains&amp;product=Soya%20bean" aria-label="Request a quote for Soya bean">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard reveal"><figure><img src="images/products/rice.webp" alt="Rice" width="1000" height="1000" loading="lazy" /></figure><div><small>Grains</small><h3>Rice</h3><p>Rice for food and wholesale buyers.</p><a href="contact.html?category=Pulses%20%26%20Grains&amp;product=Rice" aria-label="Request a quote for Rice">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard reveal"><figure><img src="images/products/peanut.webp" alt="Peanuts" width="1000" height="1000" loading="lazy" /></figure><div><small>Oilseeds</small><h3>Peanuts</h3><p>Peanuts for food trade.</p><a href="contact.html?category=Pulses%20%26%20Grains&amp;product=Peanuts" aria-label="Request a quote for Peanuts">Request a quote <i class="arrow"></i></a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band catalogue" id="fmcg">
+      <div class="wrap">
+        <div class="head reveal"><h2>FMCG products</h2><p>Packaged and everyday consumer products.</p></div>
+        <div class="pgrid">
+          <article class="pcard reveal"><figure><img src="images/products/fmcg.webp" alt="Packaged food products" width="1000" height="1000" loading="lazy" /></figure><div><small>FMCG</small><h3>Packaged food products</h3><p>Packaged foods for retail and distribution.</p><a href="contact.html?category=FMCG%20Products&amp;product=Packaged%20food%20products" aria-label="Request a quote for Packaged food products">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard reveal"><figure><img src="images/products/grocery.webp" alt="Food and grocery products" width="1000" height="1000" loading="lazy" /></figure><div><small>FMCG</small><h3>Food and grocery products</h3><p>Grocery lines for supermarkets and wholesalers.</p><a href="contact.html?category=FMCG%20Products&amp;product=Food%20and%20grocery%20products" aria-label="Request a quote for Food and grocery products">Request a quote <i class="arrow"></i></a></div></article>
+          <article class="pcard reveal"><figure><img src="images/products/consumer.webp" alt="Everyday consumer goods" width="1000" height="1000" loading="lazy" /></figure><div><small>FMCG</small><h3>Everyday consumer goods</h3><p>Daily-use goods and other FMCG categories.</p><a href="contact.html?category=FMCG%20Products&amp;product=Everyday%20consumer%20goods" aria-label="Request a quote for Everyday consumer goods">Request a quote <i class="arrow"></i></a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta band"><div class="wrap reveal"><h2>Need something that is not listed?</h2><p>Share the product, specification, quantity and destination market.</p><a class="btn btn-gold" href="contact.html?category=Buyer-Led%20Custom%20Sourcing&amp;product=">Ask for it</a></div></section>
   </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a href="index.html"><img src="images/home/logo.png" width="900" height="246" loading="lazy" alt="Tradoship Global, back to top" /></a>
+        <p>Connecting Markets. Delivering Quality.</p>
+      </div>
+      <nav aria-label="Company"><h3>Company</h3><a href="about.html">About us</a><a href="markets.html">Global markets</a><a href="why-us.html">Why us</a><a href="contact.html">Contact</a></nav>
+      <nav aria-label="Products"><h3>Products</h3><a href="products.html#spices">Spices</a><a href="products.html#onion">Onion and garlic</a><a href="products.html#agro">Agro commodities</a><a href="products.html#pulses">Pulses and grains</a><a href="products.html#fmcg">FMCG products</a></nav>
+      <div><h3>Contact</h3><a href="mailto:tradoshipglobal@gmail.com">tradoshipglobal@gmail.com</a><a href="tel:+919157981534">+91 91579 81534</a><p>Office No. 309, 3rd Floor, Antalia Business Hub, Nana Chiloda</p></div>
+    </div>
+    <p class="wrap legal">&copy; 2026 Tradoship Global. International import and export trade, India.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="pages.js"></script>
 </body>
 </html>
